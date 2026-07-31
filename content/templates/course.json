@@ -1,0 +1,13 @@
+{
+    "title":  "Java 从零到项目",
+    "description":  "用一句话说明这个专栏会带读者学会什么。",
+    "badge":  "筹备中",
+    "status":  "coming-soon",
+    "tags":  [
+                 "Java",
+                 "Spring Boot",
+                 "MySQL"
+             ],
+    "accent":  "blue",
+    "order":  3
+}

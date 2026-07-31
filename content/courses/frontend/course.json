@@ -1,0 +1,14 @@
+{
+    "title":  "前端从零开始",
+    "description":  "从网页结构、视觉布局到用户交互，建立把想法做成页面的第一套前端直觉。",
+    "badge":  "录制中",
+    "status":  "available",
+    "tags":  [
+                 "HTML",
+                 "CSS",
+                 "JavaScript",
+                 "React"
+             ],
+    "accent":  "teal",
+    "order":  1
+}

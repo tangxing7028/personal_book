@@ -1,0 +1,60 @@
+{
+    "lessons":  [
+                    {
+                        "file":  "01-html-foundations.md",
+                        "title":  "HTML：给网页搭起第一副骨架",
+                        "description":  "从浏览器看到的页面出发，理解 HTML 到底负责什么。",
+                        "module":  "模块 1 · 认识网页",
+                        "order":  1,
+                        "duration":  "10 分钟",
+                        "tags":  [
+                                     "前端",
+                                     "HTML",
+                                     "入门"
+                                 ],
+                        "draft":  false
+                    },
+                    {
+                        "file":  "02-css-layout.md",
+                        "title":  "CSS：让网页结构开始有呼吸",
+                        "description":  "用颜色、间距和布局，把一份 HTML 文档变成可阅读的页面。",
+                        "module":  "模块 2 · 让页面好看",
+                        "order":  2,
+                        "duration":  "14 分钟",
+                        "tags":  [
+                                     "前端",
+                                     "CSS",
+                                     "布局"
+                                 ],
+                        "draft":  false
+                    },
+                    {
+                        "file":  "03-javascript-interaction.md",
+                        "title":  "JavaScript：让页面回应用户",
+                        "description":  "从点击事件出发，理解网页交互是怎样发生的。",
+                        "module":  "模块 3 · 让页面动起来",
+                        "order":  3,
+                        "duration":  "16 分钟",
+                        "tags":  [
+                                     "前端",
+                                     "JavaScript",
+                                     "交互"
+                                 ],
+                        "draft":  false
+                    },
+                    {
+                        "file":  "04-build-a-page.md",
+                        "title":  "完成一个小页面：把三层能力放在一起",
+                        "description":  "用 HTML、CSS 与 JavaScript 做出第一张有完整反馈的介绍页。",
+                        "module":  "模块 4 · 第一个作品",
+                        "order":  4,
+                        "duration":  "22 分钟",
+                        "tags":  [
+                                     "前端",
+                                     "项目",
+                                     "练习"
+                                 ],
+                        "draft":  false
+                    }
+                ]
+}

@@ -1,0 +1,17 @@
+{
+    "lessons":  [
+                    {
+                        "file":  "01-lesson-title.md",
+                        "title":  "第 1 课：课程标题写在这里",
+                        "description":  "用一句话说明这一节会解决什么问题。",
+                        "module":  "模块 1 · 模块名称",
+                        "order":  1,
+                        "duration":  "12 分钟",
+                        "tags":  [
+                                     "前端",
+                                     "HTML"
+                                 ],
+                        "draft":  false
+                    }
+                ]
+}

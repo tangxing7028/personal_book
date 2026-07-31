@@ -1,0 +1,14 @@
+{
+    "title":  "玩转 Agent",
+    "description":  "学会驾驭 Claude Code、Cursor 等 AI 工具完成真实任务，理解 Agent 背后的工作机制与边界。",
+    "badge":  "筹备中",
+    "status":  "coming-soon",
+    "tags":  [
+                 "Claude Code",
+                 "Cursor",
+                 "AI 工作流",
+                 "Prompt 工程"
+             ],
+    "accent":  "coral",
+    "order":  2
+}
