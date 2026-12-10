@@ -10,6 +10,11 @@ import remarkRehype from "remark-rehype";
 export type CourseStatus = "available" | "coming-soon";
 export type CourseAccent = "teal" | "coral" | "blue";
 
+type CourseSource = {
+  label: string;
+  url: string;
+};
+
 export type Course = {
   slug: string;
   title: string;
@@ -17,6 +22,10 @@ export type Course = {
   badge: string;
   status: CourseStatus;
   tags: string[];
+  sources: CourseSource[];
+  groupLessons: boolean;
+  videoIndex: string | null;
+  allowHtml: boolean;
   accent: CourseAccent;
   order: number;
 };
@@ -43,14 +52,16 @@ export type LessonArticle = Lesson & {
   tableOfContents: TableOfContentsItem[];
 };
 
-type MarkdownNode = {
+type HtmlNode = {
   type?: string;
-  depth?: number;
+  tagName?: string;
   value?: string;
-  children?: MarkdownNode[];
+  properties?: { id?: unknown; loading?: string; decoding?: string; href?: unknown; src?: unknown };
+  children?: HtmlNode[];
 };
 
 const courseRoot = path.join(process.cwd(), "content", "courses");
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 function getCourseDirectory(courseSlug: string) {
   return path.join(courseRoot, courseSlug);
@@ -79,6 +90,26 @@ function getNumber(value: unknown, fallback = 0) {
 
 function getTags(value: unknown) {
   return Array.isArray(value) ? value.filter((tag): tag is string => typeof tag === "string") : [];
+}
+
+function getSources(value: unknown): CourseSource[] {
+  if (!Array.isArray(value)) return [];
+
+  return value.filter(isRecord).flatMap((source) => {
+    const label = getString(source.label).trim();
+    const url = getString(source.url).trim();
+
+    if (!label) return [];
+
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === "https:" || parsed.protocol === "http:"
+        ? [{ label, url: parsed.href }]
+        : [];
+    } catch {
+      return [];
+    }
+  });
 }
 
 function getStatus(value: unknown): CourseStatus {
@@ -118,6 +149,10 @@ function readCourseConfig(courseSlug: string): Course | null {
     badge: getString(parsed.badge, status === "available" ? "已发布" : "筹备中"),
     status,
     tags: getTags(parsed.tags),
+    sources: getSources(parsed.sources),
+    groupLessons: parsed.groupLessons === true,
+    videoIndex: getMarkdownFileName(parsed.videoIndex),
+    allowHtml: parsed.allowHtml !== false,
     accent: getAccent(parsed.accent),
     order: getNumber(parsed.order),
   };
@@ -162,44 +197,30 @@ function createLesson(data: Record<string, unknown>, course: Course): Lesson | n
   };
 }
 
-function getText(node: MarkdownNode): string {
-  if (typeof node.value === "string") {
-    return node.value;
+function getText(node: HtmlNode): string {
+  return node.type === "text" ? node.value ?? "" : node.children?.map(getText).join("") ?? "";
+}
+
+function prepareArticle(node: HtmlNode, items: TableOfContentsItem[]) {
+  // Markdown links and images bypass Next.js's Link component.
+  const urlProperty = node.tagName === "a" ? "href" : node.tagName === "img" ? "src" : null;
+  if (basePath && urlProperty && node.properties) {
+    const url = node.properties[urlProperty];
+    if (typeof url === "string" && url.startsWith("/") && !url.startsWith("//")) {
+      node.properties[urlProperty] = basePath + url;
+    }
   }
 
-  return node.children?.map(getText).join("") ?? "";
-}
-
-function createHeadingId(title: string) {
-  return title
-    .trim()
-    .toLowerCase()
-    .replace(/[^\w\u4e00-\u9fff\s-]/g, "")
-    .replace(/\s+/g, "-");
-}
-
-function getTableOfContents(markdown: string): TableOfContentsItem[] {
-  const tree = remark().use(remarkGfm).parse(markdown) as MarkdownNode;
-  const tableOfContents: TableOfContentsItem[] = [];
-
-  const visit = (node: MarkdownNode) => {
-    if (node.type === "heading" && (node.depth === 2 || node.depth === 3)) {
-      const title = getText(node);
-
-      if (title) {
-        tableOfContents.push({
-          id: createHeadingId(title),
-          title,
-          depth: node.depth,
-        });
-      }
-    }
-
-    node.children?.forEach(visit);
-  };
-
-  visit(tree);
-  return tableOfContents;
+  if (node.tagName === "img" && node.properties) {
+    node.properties.loading = "lazy";
+    node.properties.decoding = "async";
+  }
+  const id = node.properties?.id;
+  if (node.type === "element" && typeof id === "string" && (node.tagName === "h2" || node.tagName === "h3")) {
+    const title = getText(node).trim();
+    if (title) items.push({ id, title, depth: node.tagName === "h2" ? 2 : 3 });
+  }
+  node.children?.forEach((child) => prepareArticle(child, items));
 }
 
 export function getCourses(): Course[] {
@@ -232,8 +253,24 @@ export function getLessons(courseSlug: string): Lesson[] {
     .sort((first, second) => first.order - second.order);
 }
 
+export function getVideoIndex(course: Course): Lesson | null {
+  return course.videoIndex
+    ? createLesson({
+        file: course.videoIndex,
+        title: "视频分 P 目录",
+        description: "按课件章节查找 B 站分 P，点击可跳转到对应视频。",
+        module: "相关链接",
+        duration: "",
+      }, course)
+    : null;
+}
+
 export function getLesson(courseSlug: string, lessonSlug: string) {
-  const lesson = getLessons(courseSlug).find((item) => item.slug === lessonSlug);
+  const course = getCourse(courseSlug);
+  const videoIndex = course ? getVideoIndex(course) : null;
+  const lesson = videoIndex?.slug === lessonSlug
+    ? videoIndex
+    : getLessons(courseSlug).find((item) => item.slug === lessonSlug);
 
   if (!lesson) {
     return null;
@@ -241,6 +278,7 @@ export function getLesson(courseSlug: string, lessonSlug: string) {
 
   return {
     lesson,
+    allowHtml: course?.allowHtml ?? true,
     markdown: fs.readFileSync(path.join(getCourseDirectory(courseSlug), lesson.file), "utf8"),
   };
 }
@@ -252,20 +290,23 @@ export async function getLessonArticle(courseSlug: string, lessonSlug: string): 
     return null;
   }
 
+  const tableOfContents: TableOfContentsItem[] = [];
   const html = String(
     await remark()
       .use(remarkGfm)
-      .use(remarkRehype)
+      // Authored demos may include HTML; imported handouts can opt out.
+      .use(remarkRehype, { allowDangerousHtml: lessonFile.allowHtml })
       .use(rehypeSlug)
+      .use(() => (tree) => { prepareArticle(tree, tableOfContents); })
       .use(rehypeHighlight)
-      .use(rehypeStringify)
+      .use(rehypeStringify, { allowDangerousHtml: lessonFile.allowHtml })
       .process(lessonFile.markdown),
   );
 
   return {
     ...lessonFile.lesson,
     html,
-    tableOfContents: getTableOfContents(lessonFile.markdown),
+    tableOfContents,
   };
 }
 

@@ -1,0 +1,25 @@
+{
+  "title": "Java 学习笔记",
+  "description": "黑马程序员 Java 基础上、下部的图文课件。按 36 章顺序学习，附代码、图示和练习。",
+  "badge": "学习中",
+  "status": "available",
+  "tags": [
+    "Java",
+    "零基础"
+  ],
+  "sources": [
+    {
+      "label": "B 站在线观看 · 上部",
+      "url": "https://www.bilibili.com/video/BV17F411T7Ao/"
+    },
+    {
+      "label": "B 站在线观看 · 下部",
+      "url": "https://www.bilibili.com/video/BV1yW4y1Y7Ms/"
+    }
+  ],
+  "accent": "blue",
+  "order": 0,
+  "groupLessons": true,
+  "videoIndex": "video-parts.md",
+  "allowHtml": false
+}

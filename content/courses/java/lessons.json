@@ -1,0 +1,509 @@
+{
+  "lessons": [
+    {
+      "file": "01-java-introduction.md",
+      "title": "Day 01：Java 入门",
+      "description": "在 Windows 上检查 JDK，用命令行编译并运行第一个 Java 程序。",
+      "module": "上部 · 语法与方法",
+      "order": 1,
+      "duration": "",
+      "tags": [
+        "JDK 17",
+        "CMD",
+        "HelloWorld"
+      ],
+      "draft": false
+    },
+    {
+      "file": "02-java-basics.md",
+      "title": "Day 02：Java 基础概念",
+      "description": "用字面量、变量和键盘输入写第一个交互程序。",
+      "module": "上部 · 语法与方法",
+      "order": 2,
+      "duration": "",
+      "tags": [
+        "变量",
+        "数据类型",
+        "Scanner"
+      ],
+      "draft": false
+    },
+    {
+      "file": "03-operators.md",
+      "title": "Day 03：运算符",
+      "description": "区分整数运算、类型转换、短路逻辑与表达式优先级。",
+      "module": "上部 · 语法与方法",
+      "order": 3,
+      "duration": "",
+      "tags": [
+        "算术",
+        "转换",
+        "逻辑"
+      ],
+      "draft": false
+    },
+    {
+      "file": "04-conditions-loops.md",
+      "title": "Day 04：判断和循环",
+      "description": "用分支描述条件，用循环表达重复，再处理边界。",
+      "module": "上部 · 语法与方法",
+      "order": 4,
+      "duration": "",
+      "tags": [
+        "if",
+        "switch",
+        "循环"
+      ],
+      "draft": false
+    },
+    {
+      "file": "05-advanced-loops-arrays.md",
+      "title": "Day 05：循环进阶与数组",
+      "description": "从猜数字练习过渡到数组遍历、统计和打乱。",
+      "module": "上部 · 语法与方法",
+      "order": 5,
+      "duration": "",
+      "tags": [
+        "break",
+        "数组",
+        "遍历"
+      ],
+      "draft": false
+    },
+    {
+      "file": "06-methods.md",
+      "title": "Day 06：方法",
+      "description": "把可复用的计算拆成方法，分清返回值、重载和值传递。",
+      "module": "上部 · 语法与方法",
+      "order": 6,
+      "duration": "",
+      "tags": [
+        "方法",
+        "重载",
+        "值传递"
+      ],
+      "draft": false
+    },
+    {
+      "file": "07-syntax-practice.md",
+      "title": "Day 07：语法综合练习",
+      "description": "用票价、打分、验证码等练习把数组、分支和方法串起来。",
+      "module": "上部 · 语法与方法",
+      "order": 7,
+      "duration": "",
+      "tags": [
+        "综合练习",
+        "随机数",
+        "二维数组"
+      ],
+      "draft": false
+    },
+    {
+      "file": "08-classes-objects.md",
+      "title": "Day 08：类和对象",
+      "description": "从类、构造方法和封装开始，让数据与行为放在一起。",
+      "module": "上部 · 面向对象与学生管理",
+      "order": 8,
+      "duration": "",
+      "tags": [
+        "类",
+        "构造方法",
+        "封装"
+      ],
+      "draft": false
+    },
+    {
+      "file": "09-object-practice.md",
+      "title": "Day 09：面向对象综合训练",
+      "description": "用格斗和对象数组练习角色状态、查找、修改和删除。",
+      "module": "上部 · 面向对象与学生管理",
+      "order": 9,
+      "duration": "",
+      "tags": [
+        "对象数组",
+        "状态",
+        "查找"
+      ],
+      "draft": false
+    },
+    {
+      "file": "10-strings.md",
+      "title": "Day 10：字符串与文本处理",
+      "description": "掌握字符串比较、遍历、拼接及常见文本练习。",
+      "module": "上部 · 面向对象与学生管理",
+      "order": 10,
+      "duration": "",
+      "tags": [
+        "String",
+        "StringBuilder",
+        "StringJoiner"
+      ],
+      "draft": false
+    },
+    {
+      "file": "11-arraylist-student-manager.md",
+      "title": "Day 11：ArrayList 与学生管理系统",
+      "description": "用可变长度列表做学生信息的增删改查。",
+      "module": "上部 · 面向对象与学生管理",
+      "order": 11,
+      "duration": "",
+      "tags": [
+        "ArrayList",
+        "增删改查",
+        "控制台"
+      ],
+      "draft": false
+    },
+    {
+      "file": "12-student-manager-upgrade.md",
+      "title": "Day 12：学生管理系统升级",
+      "description": "在已有学生管理系统前加注册、登录和忘记密码。",
+      "module": "上部 · 面向对象与学生管理",
+      "order": 12,
+      "duration": "",
+      "tags": [
+        "注册登录",
+        "验证码",
+        "输入校验"
+      ],
+      "draft": false
+    },
+    {
+      "file": "13-static-inheritance.md",
+      "title": "Day 13：static 与继承",
+      "description": "区分类成员、实例成员以及父子类的构造与重写。",
+      "module": "上部 · 面向对象进阶与拼图",
+      "order": 13,
+      "duration": "",
+      "tags": [
+        "static",
+        "extends",
+        "super"
+      ],
+      "draft": false
+    },
+    {
+      "file": "14-polymorphism-access.md",
+      "title": "Day 14：多态、包与访问控制",
+      "description": "通过父类型使用子对象，理解 final、权限和初始化顺序。",
+      "module": "上部 · 面向对象进阶与拼图",
+      "order": 14,
+      "duration": "",
+      "tags": [
+        "多态",
+        "final",
+        "访问控制"
+      ],
+      "draft": false
+    },
+    {
+      "file": "15-abstract-interfaces.md",
+      "title": "Day 15：抽象类、接口与内部类",
+      "description": "用抽象和接口表达约定，用内部类封装局部实现。",
+      "module": "上部 · 面向对象进阶与拼图",
+      "order": 15,
+      "duration": "",
+      "tags": [
+        "abstract",
+        "接口",
+        "内部类"
+      ],
+      "draft": false
+    },
+    {
+      "file": "16-puzzle-ui.md",
+      "title": "Day 16：拼图项目上：界面与事件",
+      "description": "用 Swing 搭拼图窗口，完成布局、图片打乱和事件入口。",
+      "module": "上部 · 面向对象进阶与拼图",
+      "order": 16,
+      "duration": "",
+      "tags": [
+        "Swing",
+        "二维数组",
+        "事件"
+      ],
+      "draft": false
+    },
+    {
+      "file": "17-puzzle-rules.md",
+      "title": "Day 17：拼图项目下：移动与胜利",
+      "description": "补齐拼图美化、移动、胜利判断、计步与打包。",
+      "module": "上部 · 面向对象进阶与拼图",
+      "order": 17,
+      "duration": "",
+      "tags": [
+        "拼图规则",
+        "胜利判断",
+        "打包"
+      ],
+      "draft": false
+    },
+    {
+      "file": "18-common-apis.md",
+      "title": "Day 18：常见 API 与对象克隆",
+      "description": "用标准库做数学运算、精确计算和对象操作。",
+      "module": "上部 · API、算法与集合",
+      "order": 18,
+      "duration": "",
+      "tags": [
+        "Math",
+        "克隆",
+        "BigDecimal"
+      ],
+      "draft": false
+    },
+    {
+      "file": "19-regex.md",
+      "title": "Day 19：正则表达式",
+      "description": "做格式校验、文本提取、匹配分组与替换。",
+      "module": "上部 · API、算法与集合",
+      "order": 19,
+      "duration": "",
+      "tags": [
+        "Pattern",
+        "Matcher",
+        "分组"
+      ],
+      "draft": false
+    },
+    {
+      "file": "20-date-time-wrapper.md",
+      "title": "Day 20：日期时间与包装类",
+      "description": "区分时间点、当地时间、时区、日期间隔和数值包装。",
+      "module": "上部 · API、算法与集合",
+      "order": 20,
+      "duration": "",
+      "tags": [
+        "java.time",
+        "日期",
+        "Integer"
+      ],
+      "draft": false
+    },
+    {
+      "file": "21-algorithms-lambda.md",
+      "title": "Day 21：查找、排序与 Lambda",
+      "description": "理解查找前提、排序过程与比较规则，再写 Lambda。",
+      "module": "上部 · API、算法与集合",
+      "order": 21,
+      "duration": "",
+      "tags": [
+        "二分查找",
+        "排序",
+        "Lambda"
+      ],
+      "draft": false
+    },
+    {
+      "file": "22-collections-list.md",
+      "title": "Day 22：Collection 与 List",
+      "description": "用正确的遍历和删除方式操作列表，理解两类常见实现。",
+      "module": "上部 · API、算法与集合",
+      "order": 22,
+      "duration": "",
+      "tags": [
+        "Collection",
+        "List",
+        "Iterator"
+      ],
+      "draft": false
+    },
+    {
+      "file": "23-generics-set.md",
+      "title": "Day 23：泛型、Set 与树结构",
+      "description": "理解泛型约束、集合去重和排序，以及常见树结构。",
+      "module": "上部 · API、算法与集合",
+      "order": 23,
+      "duration": "",
+      "tags": [
+        "泛型",
+        "HashSet",
+        "TreeSet"
+      ],
+      "draft": false
+    },
+    {
+      "file": "24-maps-collections.md",
+      "title": "Day 24：Map、可变参数与集合工具",
+      "description": "用 Map 做查询与计数，理解常见实现和集合工具方法。",
+      "module": "下部 · 集合进阶与斗地主",
+      "order": 24,
+      "duration": "",
+      "tags": [
+        "Map",
+        "可变参数",
+        "Collections"
+      ],
+      "draft": false
+    },
+    {
+      "file": "25-card-game-project.md",
+      "title": "Day 25：集合综合练习与斗地主",
+      "description": "从随机点名、集合嵌套过渡到洗牌、发牌、排序和界面。",
+      "module": "下部 · 集合进阶与斗地主",
+      "order": 25,
+      "duration": "",
+      "tags": [
+        "随机点名",
+        "斗地主",
+        "阶段项目"
+      ],
+      "draft": false
+    },
+    {
+      "file": "26-streams-method-references.md",
+      "title": "Day 26：Stream 与方法引用",
+      "description": "把过滤、转换、收集写成一条可读的数据处理管道。",
+      "module": "下部 · 集合进阶与斗地主",
+      "order": 26,
+      "duration": "",
+      "tags": [
+        "Stream",
+        "方法引用",
+        "不可变集合"
+      ],
+      "draft": false
+    },
+    {
+      "file": "27-exceptions-files.md",
+      "title": "Day 27：异常与 File",
+      "description": "在输入或文件异常时给出清晰反馈，能遍历目录并统计文件。",
+      "module": "下部 · 文件读写与阶段项目",
+      "order": 27,
+      "duration": "",
+      "tags": [
+        "异常",
+        "File",
+        "递归"
+      ],
+      "draft": false
+    },
+    {
+      "file": "28-byte-character-io.md",
+      "title": "Day 28：字节流与字符流",
+      "description": "复制文件、处理字符编码，使用 try-with-resources 释放流。",
+      "module": "下部 · 文件读写与阶段项目",
+      "order": 28,
+      "duration": "",
+      "tags": [
+        "字节流",
+        "字符流",
+        "编码"
+      ],
+      "draft": false
+    },
+    {
+      "file": "29-buffered-and-specialized-io.md",
+      "title": "Day 29：缓冲流、转换流与其他 IO",
+      "description": "按需求选择缓冲、编码转换、打印、序列化或压缩。",
+      "module": "下部 · 文件读写与阶段项目",
+      "order": 29,
+      "duration": "",
+      "tags": [
+        "缓冲流",
+        "序列化",
+        "ZIP"
+      ],
+      "draft": false
+    },
+    {
+      "file": "30-io-projects.md",
+      "title": "Day 30：IO 综合：带权重随机与每日一记",
+      "description": "把文本处理、登录注册、拼图存档和日记持久化串起来。",
+      "module": "下部 · 文件读写与阶段项目",
+      "order": 30,
+      "duration": "",
+      "tags": [
+        "带权重随机",
+        "Properties",
+        "每日一记"
+      ],
+      "draft": false
+    },
+    {
+      "file": "31-threads.md",
+      "title": "Day 31：多线程基础",
+      "description": "创建与协调线程，理解同步、死锁和生产者消费者。",
+      "module": "下部 · 多线程与网络编程",
+      "order": 31,
+      "duration": "",
+      "tags": [
+        "Thread",
+        "synchronized",
+        "BlockingQueue"
+      ],
+      "draft": false
+    },
+    {
+      "file": "32-concurrency-thread-pools.md",
+      "title": "Day 32：JUC 与线程池",
+      "description": "理解任务队列、线程池容量、拒绝策略和并发工具。",
+      "module": "下部 · 多线程与网络编程",
+      "order": 32,
+      "duration": "",
+      "tags": [
+        "ExecutorService",
+        "线程池",
+        "JUC"
+      ],
+      "draft": false
+    },
+    {
+      "file": "33-networking.md",
+      "title": "Day 33：Java 网络编程",
+      "description": "在本机完成 UDP 与 TCP 收发，并理解端口和消息边界。",
+      "module": "下部 · 多线程与网络编程",
+      "order": 33,
+      "duration": "",
+      "tags": [
+        "UDP",
+        "TCP",
+        "Socket"
+      ],
+      "draft": false
+    },
+    {
+      "file": "34-tcp-chat-project.md",
+      "title": "Day 34：TCP 多人聊天室项目",
+      "description": "按配套大作业完成控制台登录、注册与在线聊天。",
+      "module": "下部 · 多线程与网络编程",
+      "order": 34,
+      "duration": "",
+      "tags": [
+        "TCP",
+        "多人聊天室",
+        "阶段项目"
+      ],
+      "draft": false
+    },
+    {
+      "file": "35-reflection-proxy.md",
+      "title": "Day 35：反射与动态代理",
+      "description": "用 Class 查看构造、字段、方法，并理解接口代理的调用过程。",
+      "module": "下部 · 基础加强与综合项目",
+      "order": 35,
+      "duration": "",
+      "tags": [
+        "Class",
+        "反射",
+        "Proxy"
+      ],
+      "draft": false
+    },
+    {
+      "file": "36-supplementary-project.md",
+      "title": "Day 36：基础加强与综合项目",
+      "description": "用下载资料学习日志、类加载器、XML、单元测试、注解和 JavaFX 项目。",
+      "module": "下部 · 基础加强与综合项目",
+      "order": 36,
+      "duration": "",
+      "tags": [
+        "日志",
+        "JUnit",
+        "注解",
+        "JavaFX"
+      ],
+      "draft": false
+    }
+  ]
+}

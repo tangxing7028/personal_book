@@ -451,6 +451,62 @@ strong {
   border-bottom: 1px solid var(--line);
 }
 
+.course-modules {
+  display: grid;
+  gap: 16px;
+}
+
+.course-module > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.course-module > summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-module > summary:hover,
+.course-module[open] > summary {
+  background: var(--surface-muted);
+}
+
+.course-module[open] > summary > svg {
+  transform: rotate(180deg);
+}
+
+.course-module-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.course-module > .lesson-list {
+  margin-top: 12px;
+}
+
+.course-source-links {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-source-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .aside-label {
   color: var(--ink);
   font-size: 14px;
@@ -1398,5 +1454,169 @@ html[data-theme="light"] {
 
   .course-card-topline {
     flex-wrap: wrap;
+  }
+}
+/* Course reading layout: chapter list, handout, and on-page contents. */
+.course-related-links {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.course-related-links h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.course-related-links ul,
+.course-reading-group ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-related-links a,
+.course-reading-group a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.course-related-links a:hover,
+.course-reading-group a:hover,
+.course-related-links [aria-current="page"],
+.course-reading-group [aria-current="page"] {
+  color: var(--accent-strong);
+}
+
+.course-related-links [aria-current="page"],
+.course-reading-group [aria-current="page"] {
+  font-weight: 800;
+}
+
+.article-layout.with-reading-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.with-reading-sidebar .article-aside {
+  display: none;
+}
+
+.with-reading-sidebar .mobile-toc {
+  display: block;
+}
+
+.course-reading-desktop {
+  display: none;
+}
+
+.course-reading-mobile {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  background: var(--surface);
+}
+
+.course-reading-mobile > summary,
+.course-reading-group > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.course-reading-mobile > summary {
+  padding: 10px 14px;
+}
+
+.course-reading-group > summary {
+  padding: 9px 0;
+}
+
+.course-reading-mobile > summary::-webkit-details-marker,
+.course-reading-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-reading-mobile[open] > summary > svg,
+.course-reading-group[open] > summary > svg {
+  transform: rotate(180deg);
+}
+
+.course-reading-mobile .course-reading-content {
+  border-top: 1px solid var(--line);
+  padding: 12px 14px;
+}
+
+.course-reading-title {
+  display: block;
+  margin-bottom: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.course-reading-group ul {
+  padding-left: 10px;
+  margin-top: 0;
+}
+
+.with-reading-sidebar .lesson-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px 0;
+  border-radius: 6px;
+}
+
+.with-reading-sidebar .lesson-content h4,
+.with-reading-sidebar .lesson-content h5 {
+  color: var(--ink);
+  margin-top: 28px;
+  line-height: 1.45;
+}
+
+@media (min-width: 1120px) {
+  .article-layout.with-reading-sidebar {
+    width: min(1440px, calc(100% - 64px));
+    grid-template-columns: 204px minmax(0, 1fr) 188px;
+    gap: 30px;
+  }
+
+  .with-reading-sidebar .article-aside,
+  .course-reading-desktop {
+    display: block;
+  }
+
+  .with-reading-sidebar .mobile-toc,
+  .course-reading-mobile {
+    display: none;
+  }
+
+  .course-reading-sidebar {
+    position: sticky;
+    top: 96px;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    padding: 0 14px 20px 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .with-reading-sidebar .article-toc nav {
+    max-height: calc(100dvh - 168px);
+    overflow-y: auto;
   }
 }

@@ -4,15 +4,16 @@ import type { TableOfContentsItem } from "@/lib/content";
 type CourseTableOfContentsProps = {
   items: TableOfContentsItem[];
   className?: string;
+  defaultOpen?: boolean;
 };
 
-export function CourseTableOfContents({ items, className = "" }: CourseTableOfContentsProps) {
+export function CourseTableOfContents({ items, className = "", defaultOpen = true }: CourseTableOfContentsProps) {
   if (items.length === 0) {
     return null;
   }
 
   return (
-    <details className={`article-toc ${className}`} open>
+    <details className={`article-toc ${className}`} open={defaultOpen}>
       <summary>
         <span>
           <ListTree aria-hidden="true" size={17} />

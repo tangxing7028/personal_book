@@ -40,8 +40,14 @@
 | badge | 卡片顶部状态文字，例如“录制中” |
 | status | available 或 coming-soon |
 | tags | 课程卡片和专栏侧栏的标签数组 |
+| sources | 可选；专栏页的外部来源链接，格式为 `[{"label": "视频上部 · B 站", "url": "https://example.com/"}]` |
+| groupLessons | 可选；设为 `true` 时，目录按课时的 `module` 折叠分组 |
+| videoIndex | 可选；独立视频分 P 目录的 Markdown 文件名，如 `video-parts.md`。它显示在正文侧栏及专栏目录最后的「相关链接」，不计入课时 |
+| allowHtml | 可选；导入的讲义设为 `false`，保留 Markdown 内容，不渲染其中的原始 HTML |
 | accent | teal、coral 或 blue |
 | order | 主页卡片的排列顺序，数字越小越靠前 |
+
+学习专栏按所选课程的完整范围整理：如果包括上、下部，两部都进同一个专栏并按阶段展开；不加入未选的课程，也不把整理完成当成个人已学完。
 
 ## lessons.json 字段
 
@@ -52,8 +58,15 @@
 | description | 课时摘要 |
 | module | 模块名称 |
 | order | 本专栏中的排列顺序 |
-| duration | 预计学习时长 |
+| duration | 预计学习时长；填空字符串时隐藏 |
 | tags | 课时标签数组 |
 | draft | true 时不显示，false 时发布 |
 
 Markdown 文件只保留正文。标题、摘要、时长、排序、标签和草稿状态一律放在 lessons.json。
+
+## 发布到 GitHub Pages
+
+线上地址：[吃草的🐏](https://tangxing7028.github.io/personal_book/)。仓库的 **Settings → Pages → Source** 使用 **GitHub Actions**。
+
+- 将要发布的代码、课程正文和配图提交并推送到 `master`，`.github/workflows/pages.yml` 会自动构建并部署；也可以在 **Actions → Deploy blog to GitHub Pages** 中选择 `master` 手动重跑。
+- 工作流从 Pages 读取站点路径（当前为 `/personal_book`），以静态方式生成 `out/`。不要提交 `out/`。本地 `npm run dev` 仍使用根路径，不需要这个前缀。

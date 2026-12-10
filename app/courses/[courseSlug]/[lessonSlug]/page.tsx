@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock3, FolderOpen } from "lucide-react";
+import { CourseReadingNav } from "@/components/CourseReadingNav";
 import { CourseTableOfContents } from "@/components/CourseTableOfContents";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -10,6 +11,7 @@ import {
   getLessonArticle,
   getLessonNavigation,
   getLessons,
+  getVideoIndex,
 } from "@/lib/content";
 import { notFound } from "next/navigation";
 
@@ -18,12 +20,14 @@ type LessonPageProps = {
 };
 
 export function generateStaticParams() {
-  return getCourses().flatMap((course) =>
-    getLessons(course.slug).map((lesson) => ({
+  return getCourses().flatMap((course) => {
+    const lessons = getLessons(course.slug);
+    const videoIndex = getVideoIndex(course);
+    return [...lessons, ...(videoIndex ? [videoIndex] : [])].map((lesson) => ({
       courseSlug: course.slug,
       lessonSlug: lesson.slug,
-    })),
-  );
+    }));
+  });
 }
 
 export async function generateMetadata({ params }: LessonPageProps): Promise<Metadata> {
@@ -49,11 +53,16 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   const courseHref = "/courses/" + course.slug;
   const navigation = getLessonNavigation(courseSlug, lessonSlug);
+  const videoIndex = getVideoIndex(course);
+  const isVideoIndex = videoIndex?.slug === lessonSlug;
 
   return (
     <>
       <SiteHeader />
-      <main className="page-shell article-layout">
+      <main className={videoIndex ? "page-shell article-layout with-reading-sidebar" : "page-shell article-layout"}>
+        {videoIndex ? (
+          <CourseReadingNav course={course} videoIndex={videoIndex} lessons={getLessons(courseSlug)} currentSlug={lessonSlug} />
+        ) : null}
         <article className="lesson-article">
           <nav className="breadcrumbs article-breadcrumbs" aria-label="面包屑导航">
             <Link href="/">Home</Link>
@@ -72,17 +81,14 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 <FolderOpen aria-hidden="true" size={16} />
                 {course.title}
               </span>
-              <span>
-                <Clock3 aria-hidden="true" size={16} />
-                {lesson.duration}
-              </span>
-              <span>
-                第 {navigation.position} / {navigation.total} 节
-              </span>
+              {lesson.duration ? (
+                <span><Clock3 aria-hidden="true" size={16} />{lesson.duration}</span>
+              ) : null}
+              {!isVideoIndex ? <span>第 {navigation.position} / {navigation.total} 节</span> : null}
             </div>
           </header>
 
-          <CourseTableOfContents className="mobile-toc" items={lesson.tableOfContents} />
+          <CourseTableOfContents className="mobile-toc" items={lesson.tableOfContents} defaultOpen={!videoIndex} />
 
           <div className="lesson-content" dangerouslySetInnerHTML={{ __html: lesson.html }} />
 
@@ -112,7 +118,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 </Link>
               ) : (
                 <Link className="next-lesson" href={courseHref}>
-                  <span>课程完成</span>
+                  <span>{isVideoIndex ? "课件" : "课程完成"}</span>
                   <strong>
                     返回课程目录
                     <ArrowRight aria-hidden="true" size={17} />

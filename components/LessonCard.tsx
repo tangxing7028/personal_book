@@ -28,10 +28,12 @@ export function LessonCard({ courseSlug, lesson }: LessonCardProps) {
         </div>
       </div>
       <div className="lesson-card-side">
-        <p className="lesson-duration">
-          <Clock3 aria-hidden="true" size={15} />
-          {lesson.duration}
-        </p>
+        {lesson.duration ? (
+          <p className="lesson-duration">
+            <Clock3 aria-hidden="true" size={15} />
+            {lesson.duration}
+          </p>
+        ) : null}
         <Link className="text-link" href={lessonHref}>
           阅读课程
           <ArrowUpRight aria-hidden="true" size={16} />
