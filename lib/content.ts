@@ -297,33 +297,50 @@ export async function getLessonArticle(courseSlug: string, lessonSlug: string): 
   return { ...lessonFile.lesson, ...article };
 }
 
-// Only personal review notes use question cards. Markdown headings inside
-// code fences and ordinary course headings never become question boundaries.
-function groupReviewQuestions(tree: HtmlNode) {
+// In review notes, level-three headings start topics and level-four
+// headings start Q&A cards. Course Markdown never uses these wrappers.
+function formatReviewNotes(tree: HtmlNode, items: TableOfContentsItem[]) {
   const result: HtmlNode[] = [];
+  let topic: HtmlNode[] = result;
   let answer: HtmlNode[] | undefined;
   let number = 0;
 
   const element = (tagName: string, className: string, children: HtmlNode[]): HtmlNode => ({
     type: "element", tagName, properties: { className: [className] }, children,
   });
-  const label = (className: string, value: string) => element("span", className, [{ type: "text", value }]);
+
+  const addToContents = (node: HtmlNode) => {
+    const id = node.properties?.id;
+    const title = getText(node).trim();
+    if (typeof id === "string" && title) items.push({ id, title, depth: 2 });
+  };
 
   for (const node of tree.children ?? []) {
-    if (node.type === "element" && node.tagName === "h4") {
+    if (node.type === "element" && node.tagName === "h3") {
+      addToContents(node);
+      topic = [{ ...node, tagName: "h2" }];
+      answer = undefined;
+      result.push(element("section", "review-topic", topic));
+    } else if (node.type === "element" && node.tagName === "h4") {
       answer = [];
       number += 1;
-      result.push(element("section", "review-qa", [
-        element("div", "review-qa-question", [label("review-question-label", `问 ${String(number).padStart(2, "0")}`), node]),
+      const label = element("span", "review-question-label", [{ type: "text", value: `问 ${String(number).padStart(2, "0")}` }]);
+      const standalone = topic === result;
+      if (standalone) addToContents(node);
+      const heading = { ...node, tagName: standalone ? "h2" : "h3" };
+      topic.push(element("section", "review-qa", [
+        element("div", "review-qa-question", [label, heading]),
         element("div", "review-qa-answer", answer),
       ]));
-    } else if (node.type === "element" && /^h[1-3]$/.test(node.tagName ?? "")) {
+    } else if (node.type === "element" && (node.tagName === "h1" || node.tagName === "h2")) {
+      topic = result;
       answer = undefined;
-      result.push(node);
-    } else if (answer) {
-      answer.push(node);
+      addToContents(node);
+      result.push({ ...node, tagName: "h2" });
+    } else if (node.type === "element" && node.tagName === "h5" && topic !== result) {
+      (answer ?? topic).push({ ...node, tagName: answer ? "h4" : "h3" });
     } else {
-      result.push(node);
+      (answer ?? topic).push(node);
     }
   }
   tree.children = result;
@@ -338,8 +355,8 @@ export async function renderMarkdownArticle(markdown: string, allowHtml: boolean
       .use(remarkRehype, { allowDangerousHtml: allowHtml })
       .use(rehypeSlug)
       .use(() => (tree) => {
-        prepareArticle(tree, tableOfContents, options.headingPrefix);
-        if (options.questionCards) groupReviewQuestions(tree);
+        prepareArticle(tree, options.questionCards ? [] : tableOfContents, options.headingPrefix);
+        if (options.questionCards) formatReviewNotes(tree, tableOfContents);
       })
       .use(rehypeHighlight)
       .use(rehypeStringify, { allowDangerousHtml: allowHtml })
