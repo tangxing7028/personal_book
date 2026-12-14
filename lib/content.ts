@@ -56,7 +56,7 @@ type HtmlNode = {
   type?: string;
   tagName?: string;
   value?: string;
-  properties?: { id?: unknown; loading?: string; decoding?: string; href?: unknown; src?: unknown };
+  properties?: { id?: unknown; loading?: string; decoding?: string; href?: unknown; src?: unknown; className?: string[] };
   children?: HtmlNode[];
 };
 
@@ -201,7 +201,7 @@ function getText(node: HtmlNode): string {
   return node.type === "text" ? node.value ?? "" : node.children?.map(getText).join("") ?? "";
 }
 
-function prepareArticle(node: HtmlNode, items: TableOfContentsItem[]) {
+function prepareArticle(node: HtmlNode, items: TableOfContentsItem[], headingPrefix = "") {
   // Markdown links and images bypass Next.js's Link component.
   const urlProperty = node.tagName === "a" ? "href" : node.tagName === "img" ? "src" : null;
   if (basePath && urlProperty && node.properties) {
@@ -215,12 +215,15 @@ function prepareArticle(node: HtmlNode, items: TableOfContentsItem[]) {
     node.properties.loading = "lazy";
     node.properties.decoding = "async";
   }
+  if (headingPrefix && node.properties && typeof node.properties.id === "string" && /^h[1-6]$/.test(node.tagName ?? "")) {
+    node.properties.id = headingPrefix + node.properties.id;
+  }
   const id = node.properties?.id;
   if (node.type === "element" && typeof id === "string" && (node.tagName === "h2" || node.tagName === "h3")) {
     const title = getText(node).trim();
     if (title) items.push({ id, title, depth: node.tagName === "h2" ? 2 : 3 });
   }
-  node.children?.forEach((child) => prepareArticle(child, items));
+  node.children?.forEach((child) => prepareArticle(child, items, headingPrefix));
 }
 
 export function getCourses(): Course[] {
@@ -290,24 +293,59 @@ export async function getLessonArticle(courseSlug: string, lessonSlug: string): 
     return null;
   }
 
+  const article = await renderMarkdownArticle(lessonFile.markdown, lessonFile.allowHtml);
+  return { ...lessonFile.lesson, ...article };
+}
+
+// Only personal review notes use question cards. Markdown headings inside
+// code fences and ordinary course headings never become question boundaries.
+function groupReviewQuestions(tree: HtmlNode) {
+  const result: HtmlNode[] = [];
+  let answer: HtmlNode[] | undefined;
+  let number = 0;
+
+  const element = (tagName: string, className: string, children: HtmlNode[]): HtmlNode => ({
+    type: "element", tagName, properties: { className: [className] }, children,
+  });
+  const label = (className: string, value: string) => element("span", className, [{ type: "text", value }]);
+
+  for (const node of tree.children ?? []) {
+    if (node.type === "element" && node.tagName === "h4") {
+      answer = [];
+      number += 1;
+      result.push(element("section", "review-qa", [
+        element("div", "review-qa-question", [label("review-question-label", `问 ${String(number).padStart(2, "0")}`), node]),
+        element("div", "review-qa-answer", answer),
+      ]));
+    } else if (node.type === "element" && /^h[1-3]$/.test(node.tagName ?? "")) {
+      answer = undefined;
+      result.push(node);
+    } else if (answer) {
+      answer.push(node);
+    } else {
+      result.push(node);
+    }
+  }
+  tree.children = result;
+}
+
+export async function renderMarkdownArticle(markdown: string, allowHtml: boolean, options: { headingPrefix?: string; questionCards?: boolean } = {}) {
   const tableOfContents: TableOfContentsItem[] = [];
   const html = String(
     await remark()
       .use(remarkGfm)
       // Authored demos may include HTML; imported handouts can opt out.
-      .use(remarkRehype, { allowDangerousHtml: lessonFile.allowHtml })
+      .use(remarkRehype, { allowDangerousHtml: allowHtml })
       .use(rehypeSlug)
-      .use(() => (tree) => { prepareArticle(tree, tableOfContents); })
+      .use(() => (tree) => {
+        prepareArticle(tree, tableOfContents, options.headingPrefix);
+        if (options.questionCards) groupReviewQuestions(tree);
+      })
       .use(rehypeHighlight)
-      .use(rehypeStringify, { allowDangerousHtml: lessonFile.allowHtml })
-      .process(lessonFile.markdown),
+      .use(rehypeStringify, { allowDangerousHtml: allowHtml })
+      .process(markdown),
   );
-
-  return {
-    ...lessonFile.lesson,
-    html,
-    tableOfContents,
-  };
+  return { html, tableOfContents };
 }
 
 export function getLessonNavigation(courseSlug: string, lessonSlug: string) {

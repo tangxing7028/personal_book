@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Code2, Menu } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-export function SiteHeader() {
+export function SiteHeader({ currentPage }: { currentPage?: "review" } = {}) {
   return (
     <header className="site-header">
       <div className="page-shell header-inner">
@@ -16,6 +16,7 @@ export function SiteHeader() {
         <nav className="desktop-navigation" aria-label="主导航">
           <Link href="/">首页</Link>
           <Link href="/#courses">课程</Link>
+          <Link href="/review" aria-current={currentPage === "review" ? "page" : undefined}>复习</Link>
         </nav>
 
         <div className="header-actions">
@@ -27,6 +28,7 @@ export function SiteHeader() {
             <nav aria-label="移动端导航">
               <Link href="/">首页</Link>
               <Link href="/#courses">课程</Link>
+              <Link href="/review" aria-current={currentPage === "review" ? "page" : undefined}>复习</Link>
             </nav>
           </details>
         </div>

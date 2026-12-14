@@ -64,6 +64,14 @@
 
 Markdown 文件只保留正文。标题、摘要、时长、排序、标签和草稿状态一律放在 lessons.json。
 
+## 个人复习目录
+
+顶部「复习」导航进入 `/review`，与完整课程笔记分开。复习内容来源于个人已学过的总结，只压缩重复文字、调整顺序，不根据课件自动补充未记录的知识点。
+
+整理后的 Markdown 存入 `content/review/java/`：`review.json` 定义学科名称，`day-01.md`、`day-02.md` 等按实际学习天数排序，文件头的 `title` 是当日名称。新增其他学科时，在 `content/review/` 下新建对应目录，沿用该结构。只收录已经提供的学习记录，不给未学章节生成占位内容。每个四级标题（`####`）作为一道问题，后面紧跟自己的答案，页面会自动分成独立问答卡片。
+
+可在 Markdown 文件头填写 `recordedAt: "YYYY-MM-DD"`，记录日期会显示在当日标题右侧。
+
 ## 发布到 GitHub Pages
 
 线上地址：[吃草的🐏](https://tangxing7028.github.io/personal_book/)。仓库的 **Settings → Pages → Source** 使用 **GitHub Actions**。

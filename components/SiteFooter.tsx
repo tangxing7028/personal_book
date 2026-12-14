@@ -8,6 +8,7 @@ export function SiteFooter() {
         <nav aria-label="页脚导航">
           <Link href="/">首页</Link>
           <Link href="/#courses">全部课程</Link>
+          <Link href="/review">复习</Link>
         </nav>
       </div>
     </footer>
