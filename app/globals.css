@@ -1846,21 +1846,118 @@ html[data-theme="light"] {
   margin-top: 8px;
 }
 
-.review-topic > h3 {
-  margin: 16px 0 0;
-  color: var(--accent-strong);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
 .review-topic table th,
 .review-topic table td {
   min-width: 0;
   padding: 6px 9px;
 }
 
-.review-topic table :is(th, td):nth-child(-n+2) {
+.review-topic table :is(th, td):nth-child(-n+2):nth-last-child(n+3) {
   white-space: nowrap;
+}
+
+.review-topic table td {
+  overflow-wrap: anywhere;
+}
+
+/* Review sheets with nested sections: keep reference tables and worked examples aligned. */
+.review-layout .article-toc ol:has(.toc-subitem) li:not(.toc-subitem) a {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.review-content:has(.review-topic > h3) {
+  margin-top: 24px;
+  counter-reset: review-section;
+}
+
+.review-content:has(.review-topic > h3) .review-topic > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  font-size: 20px;
+}
+
+.review-content:has(.review-topic > h3) .review-topic > h2::before {
+  counter-increment: review-section;
+  content: counter(review-section, decimal-leading-zero);
+  color: var(--accent-strong);
+  font: 600 14px/1.4 Consolas, monospace;
+}
+
+.review-topic > h3 {
+  margin: 26px 0 10px;
+  color: var(--accent-strong);
+  font-size: 17px;
+  line-height: 1.5;
+  scroll-margin-top: 100px;
+}
+
+.review-topic > :is(h2, h3) + p {
+  margin-top: 8px;
+}
+
+.review-topic > p:has(> strong:only-child) {
+  margin-top: 14px;
+}
+
+.review-content:has(.review-topic > h3) .review-topic > table {
+  display: table;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-block: 12px;
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-content:has(.review-topic > h3) .review-topic > table :is(th, td) {
+  padding: var(--review-cell-padding, 7px 13px);
+  border: 0;
+}
+
+.review-content:has(.review-topic > h3) .review-topic > table td {
+  border-top: 1px solid var(--line);
+}
+
+.review-topic > table [align="center"] {
+  text-align: center;
+}
+
+.review-topic > table:has(th:nth-child(9)) {
+  table-layout: fixed;
+}
+
+.review-topic > table:has(th:nth-child(9)) :is(th, td) {
+  text-align: center;
+}
+
+.review-topic > table:has(th:nth-child(9)) td:has(strong) {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.review-topic > blockquote {
+  margin: 14px 0 20px;
+  padding: 10px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-muted);
+  font-weight: normal;
+}
+
+.review-topic > blockquote p + p {
+  margin-top: 6px;
+}
+
+@media (max-width: 740px) {
+  .review-topic { --review-cell-padding: 7px 6px; }
+  .review-topic > table:has(th:nth-child(9)) { --review-cell-padding: 6px 0; }
+  .review-topic > table:has(th:nth-child(9)) th:first-child { width: 40px; }
+  .review-content:has(.review-topic > h3) .review-topic > table { font-size: 13px; }
 }
 
 /* Each question keeps its answer together as a separate compact card. */

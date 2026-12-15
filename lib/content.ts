@@ -309,10 +309,10 @@ function formatReviewNotes(tree: HtmlNode, items: TableOfContentsItem[]) {
     type: "element", tagName, properties: { className: [className] }, children,
   });
 
-  const addToContents = (node: HtmlNode) => {
+  const addToContents = (node: HtmlNode, depth: TableOfContentsItem["depth"] = 2) => {
     const id = node.properties?.id;
     const title = getText(node).trim();
-    if (typeof id === "string" && title) items.push({ id, title, depth: 2 });
+    if (typeof id === "string" && title) items.push({ id, title, depth });
   };
 
   for (const node of tree.children ?? []) {
@@ -338,6 +338,7 @@ function formatReviewNotes(tree: HtmlNode, items: TableOfContentsItem[]) {
       addToContents(node);
       result.push({ ...node, tagName: "h2" });
     } else if (node.type === "element" && node.tagName === "h5" && topic !== result) {
+      if (!answer) addToContents(node, 3);
       (answer ?? topic).push({ ...node, tagName: answer ? "h4" : "h3" });
     } else {
       (answer ?? topic).push(node);
