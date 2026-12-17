@@ -1960,6 +1960,90 @@ html[data-theme="light"] {
   .review-content:has(.review-topic > h3) .review-topic > table { font-size: 13px; }
 }
 
+/* Java syntax and its draw.io flowchart share a panel in review notes. */
+.review-day:has(.review-flow) {
+  container-type: inline-size;
+}
+
+.review-content:has(.review-flow) .review-topic > table th:first-child {
+  min-width: 6.5em;
+}
+
+.review-content:has(.review-flow) .review-qa-answer table {
+  display: table;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+.review-content:has(.review-flow) .review-qa-answer table :is(td, th) {
+  white-space: normal;
+}
+
+.review-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  margin-block: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  break-inside: avoid;
+}
+
+.review-flow figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.flow-caption {
+  padding: 8px 15px;
+  color: var(--accent-strong);
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.flow-chart .flow-caption {
+  border-left: 1px solid var(--line);
+}
+
+.review-flow pre {
+  display: grid;
+  align-items: center;
+  flex: 1;
+  margin: 0;
+  padding: 15px;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.flow-enlarge {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 16px;
+  background: #fffdf8;
+  cursor: zoom-in;
+}
+
+.flow-enlarge img {
+  width: 100%;
+  height: auto;
+  max-height: 365px;
+  object-fit: contain;
+}
+
+@container (max-width: 720px) {
+  .review-flow { grid-template-columns: minmax(0, 1fr); }
+  .flow-chart .flow-caption { border-left: 0; }
+  .review-flow pre { font-size: 13px; padding: 12px; }
+  .flow-enlarge { padding: 12px; }
+}
+
 /* Each question keeps its answer together as a separate compact card. */
 .review-topic > * + .review-qa,
 .review-content > .review-qa + .review-qa {

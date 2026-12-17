@@ -72,6 +72,8 @@ Markdown 文件只保留正文。标题、摘要、时长、排序、标签和�
 
 可在 Markdown 文件头填写 `recordedAt: "YYYY-MM-DD"`，记录日期会显示在当日标题右侧。
 
+要像 Day 04 一样对照代码和流程，使用 `java flow` 围栏代码块，下一段紧跟一张 Markdown 图片。桌面端左右对照，窄屏上下排列。五张流程图的可编辑原稿是 `public/review-assets/java/day-04/java-control-flow.drawio`，更新后将对应页导出为同名 PNG。
+
 ## 发布到 GitHub Pages
 
 线上地址：[吃草的🐏](https://tangxing7028.github.io/personal_book/)。仓库的 **Settings → Pages → Source** 使用 **GitHub Actions**。

@@ -56,6 +56,7 @@ type HtmlNode = {
   type?: string;
   tagName?: string;
   value?: string;
+  data?: { meta?: string | null };
   properties?: { id?: unknown; loading?: string; decoding?: string; href?: unknown; src?: unknown; className?: string[] };
   children?: HtmlNode[];
 };
@@ -297,6 +298,45 @@ export async function getLessonArticle(courseSlug: string, lessonSlug: string): 
   return { ...lessonFile.lesson, ...article };
 }
 
+function reviewElement(tagName: string, className: string, children: HtmlNode[]): HtmlNode {
+  return { type: "element", tagName, properties: { className: [className] }, children };
+}
+
+// Pair a marked Java example with its following Markdown image. Each is
+// still usable on its own in a Markdown reader or if its partner is missing.
+function groupReviewFlows(tree: HtmlNode) {
+  const nodes = tree.children ?? [];
+  const result: HtmlNode[] = [];
+  const caption = (value: string) => reviewElement("figcaption", "flow-caption", [{ type: "text", value }]);
+
+  for (let i = 0; i < nodes.length; i++) {
+    const block = nodes[i];
+    const code = block.tagName === "pre" ? block.children?.[0] : undefined;
+    if (code?.data?.meta !== "flow" || !code.properties?.className?.includes("language-java")) {
+      result.push(block);
+      continue;
+    }
+
+    let next = i + 1;
+    while (nodes[next]?.type === "text" && !nodes[next].value?.trim()) next++;
+    const paragraph = nodes[next];
+    const image = paragraph?.children?.[0];
+    if (paragraph?.tagName !== "p" || paragraph.children?.length !== 1 || image?.tagName !== "img") {
+      result.push(block);
+      continue;
+    }
+
+    const link = reviewElement("a", "flow-enlarge", [image]);
+    link.properties = { ...link.properties, href: image.properties?.src };
+    result.push(reviewElement("div", "review-flow", [
+      reviewElement("figure", "flow-java", [caption("Java 写法"), block]),
+      reviewElement("figure", "flow-chart", [caption("执行流程"), link]),
+    ]));
+    i = next;
+  }
+  tree.children = result;
+}
+
 // In review notes, level-three headings start topics and level-four
 // headings start Q&A cards. Course Markdown never uses these wrappers.
 function formatReviewNotes(tree: HtmlNode, items: TableOfContentsItem[]) {
@@ -304,10 +344,6 @@ function formatReviewNotes(tree: HtmlNode, items: TableOfContentsItem[]) {
   let topic: HtmlNode[] = result;
   let answer: HtmlNode[] | undefined;
   let number = 0;
-
-  const element = (tagName: string, className: string, children: HtmlNode[]): HtmlNode => ({
-    type: "element", tagName, properties: { className: [className] }, children,
-  });
 
   const addToContents = (node: HtmlNode, depth: TableOfContentsItem["depth"] = 2) => {
     const id = node.properties?.id;
@@ -320,17 +356,17 @@ function formatReviewNotes(tree: HtmlNode, items: TableOfContentsItem[]) {
       addToContents(node);
       topic = [{ ...node, tagName: "h2" }];
       answer = undefined;
-      result.push(element("section", "review-topic", topic));
+      result.push(reviewElement("section", "review-topic", topic));
     } else if (node.type === "element" && node.tagName === "h4") {
       answer = [];
       number += 1;
-      const label = element("span", "review-question-label", [{ type: "text", value: `问 ${String(number).padStart(2, "0")}` }]);
+      const label = reviewElement("span", "review-question-label", [{ type: "text", value: `问 ${String(number).padStart(2, "0")}` }]);
       const standalone = topic === result;
       if (standalone) addToContents(node);
       const heading = { ...node, tagName: standalone ? "h2" : "h3" };
-      topic.push(element("section", "review-qa", [
-        element("div", "review-qa-question", [label, heading]),
-        element("div", "review-qa-answer", answer),
+      topic.push(reviewElement("section", "review-qa", [
+        reviewElement("div", "review-qa-question", [label, heading]),
+        reviewElement("div", "review-qa-answer", answer),
       ]));
     } else if (node.type === "element" && (node.tagName === "h1" || node.tagName === "h2")) {
       topic = result;
@@ -357,7 +393,10 @@ export async function renderMarkdownArticle(markdown: string, allowHtml: boolean
       .use(rehypeSlug)
       .use(() => (tree) => {
         prepareArticle(tree, options.questionCards ? [] : tableOfContents, options.headingPrefix);
-        if (options.questionCards) formatReviewNotes(tree, tableOfContents);
+        if (options.questionCards) {
+          groupReviewFlows(tree);
+          formatReviewNotes(tree, tableOfContents);
+        }
       })
       .use(rehypeHighlight)
       .use(rehypeStringify, { allowDangerousHtml: allowHtml })
