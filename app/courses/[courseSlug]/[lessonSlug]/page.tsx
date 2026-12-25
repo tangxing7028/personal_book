@@ -1,3 +1,4 @@
+import { PriceArticle } from "@/components/price-action/Article";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock3, FolderOpen } from "lucide-react";
@@ -90,7 +91,9 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
           <CourseTableOfContents className="mobile-toc" items={lesson.tableOfContents} defaultOpen={!videoIndex} />
 
-          <div className="lesson-content" dangerouslySetInnerHTML={{ __html: lesson.html }} />
+          {courseSlug === "price-action" ? <PriceArticle html={lesson.html} /> : (
+            <div className="lesson-content" dangerouslySetInnerHTML={{ __html: lesson.html }} />
+          )}
 
           <footer className="article-footer">
             <div className="article-tags" aria-label="课程标签">

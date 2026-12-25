@@ -1,0 +1,22 @@
+{
+  "lessons": [
+    {
+      "file": "01-candles.md",
+      "title": "K 线",
+      "description": "用开盘、收盘和影线判断多空力量，再看相邻两天的关系。",
+      "module": "第一讲",
+      "order": 1,
+      "duration": "约 10 分钟",
+      "tags": ["趋势 K 线", "十字星", "反转 K 线"]
+    },
+    {
+      "file": "02-trends.md",
+      "title": "看懂趋势",
+      "description": "跟踪高低点的变化，区分短暂回调、横向震荡与主要趋势反转。",
+      "module": "第二讲",
+      "order": 2,
+      "duration": "约 18 分钟",
+      "tags": ["回调", "趋势结构", "反转"]
+    }
+  ]
+}
