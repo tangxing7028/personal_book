@@ -4,19 +4,459 @@
       "file": "01-candles.md",
       "title": "K 线",
       "description": "用开盘、收盘和影线判断多空力量，再看相邻两天的关系。",
-      "module": "第一讲",
+      "module": "基础篇",
       "order": 1,
       "duration": "约 10 分钟",
-      "tags": ["趋势 K 线", "十字星", "反转 K 线"]
+      "tags": [
+        "趋势 K 线",
+        "十字星",
+        "反转 K 线"
+      ]
     },
     {
       "file": "02-trends.md",
       "title": "看懂趋势",
       "description": "跟踪高低点的变化，区分短暂回调、横向震荡与主要趋势反转。",
-      "module": "第二讲",
+      "module": "基础篇",
       "order": 2,
       "duration": "约 18 分钟",
-      "tags": ["回调", "趋势结构", "反转"]
+      "tags": [
+        "回调",
+        "趋势结构",
+        "反转"
+      ]
+    },
+    {
+      "file": "03-setup.md",
+      "title": "从 Setup 到交易计划",
+      "description": "同一根阳线，出现在强突破后的回调里和横盘中间，意义有什么不同？",
+      "module": "基础篇",
+      "order": 3,
+      "duration": "原片 10:24",
+      "tags": [
+        "基础篇",
+        "背景、信号与触发"
+      ]
+    },
+    {
+      "file": "04-reading.md",
+      "title": "什么是价格行为学",
+      "description": "为什么同样是长上影线，有时只带来一次小回调？",
+      "module": "基础篇",
+      "order": 4,
+      "duration": "原片 15:57",
+      "tags": [
+        "基础篇",
+        "背景与跟随"
+      ]
+    },
+    {
+      "file": "05-levels.md",
+      "title": "支撑和阻力（上）",
+      "description": "为什么价格越靠近前高，反而可能涨得越快？",
+      "module": "形态篇 · 区间与支撑",
+      "order": 5,
+      "duration": "原片 12:25",
+      "tags": [
+        "形态篇",
+        "磁吸与真空"
+      ]
+    },
+    {
+      "file": "06-locate.md",
+      "title": "支撑和阻力（下）",
+      "description": "图上能画很多条线，哪几条值得先留？",
+      "module": "形态篇 · 区间与支撑",
+      "order": 6,
+      "duration": "原片 16:02",
+      "tags": [
+        "形态篇",
+        "画线与持仓成本"
+      ]
+    },
+    {
+      "file": "07-range.md",
+      "title": "震荡区间（上）",
+      "description": "回调从什么时候开始像一个区间？",
+      "module": "形态篇 · 区间与支撑",
+      "order": 7,
+      "duration": "原片 11:45",
+      "tags": [
+        "形态篇",
+        "重叠与失望"
+      ]
+    },
+    {
+      "file": "08-thirds.md",
+      "title": "震荡区间（中）",
+      "description": "第二次上冲更有力，就一定能突破吗？",
+      "module": "形态篇 · 区间与支撑",
+      "order": 8,
+      "duration": "原片 14:07",
+      "tags": [
+        "形态篇",
+        "三分法与第二段陷阱"
+      ]
+    },
+    {
+      "file": "09-range-risk.md",
+      "title": "震荡区间（下）",
+      "description": "同样是横盘，为什么宽窄会改变交易假设？",
+      "module": "形态篇 · 区间与支撑",
+      "order": 9,
+      "duration": "原片 19:54",
+      "tags": [
+        "形态篇",
+        "空间与订单"
+      ]
+    },
+    {
+      "file": "10-breakout.md",
+      "title": "突破（上）",
+      "description": "一根大阳线究竟突破了什么？",
+      "module": "形态篇 · 突破与整理",
+      "order": 10,
+      "duration": "原片 12:37",
+      "tags": [
+        "形态篇",
+        "突破与跟随"
+      ]
+    },
+    {
+      "file": "11-strength.md",
+      "title": "突破（中）",
+      "description": "为什么突破后没有立刻继续，也不一定失败？",
+      "module": "形态篇 · 突破与整理",
+      "order": 11,
+      "duration": "原片 13:52",
+      "tags": [
+        "形态篇",
+        "强弱与第二段"
+      ]
+    },
+    {
+      "file": "12-traps.md",
+      "title": "假突破和陷阱",
+      "description": "行情站上前高后，谁先开始失望？",
+      "module": "形态篇 · 突破与整理",
+      "order": 12,
+      "duration": "原片 17:14",
+      "tags": [
+        "形态篇",
+        "反扑与被套"
+      ]
+    },
+    {
+      "file": "13-test.md",
+      "title": "突破测试和等距目标",
+      "description": "突破后回到原来那条线，算失败吗？",
+      "module": "形态篇 · 突破与整理",
+      "order": 13,
+      "duration": "原片 14:16",
+      "tags": [
+        "形态篇",
+        "回测与测量"
+      ]
+    },
+    {
+      "file": "14-management.md",
+      "title": "突破（下）",
+      "description": "看见强突破，怎样判断原来的理由还在不在？",
+      "module": "形态篇 · 突破与整理",
+      "order": 14,
+      "duration": "原片 17:20",
+      "tags": [
+        "形态篇",
+        "风险与跟踪止损"
+      ]
+    },
+    {
+      "file": "15-gaps.md",
+      "title": "缺口",
+      "description": "没有跳空开盘，也可能留下缺口吗？",
+      "module": "形态篇 · 突破与整理",
+      "order": 15,
+      "duration": "原片 17:17",
+      "tags": [
+        "形态篇",
+        "空当与重叠"
+      ]
+    },
+    {
+      "file": "16-triangle.md",
+      "title": "三角形",
+      "description": "高点下移、低点上移，哪一边先占优？",
+      "module": "形态篇 · 突破与整理",
+      "order": 16,
+      "duration": "原片 13:29",
+      "tags": [
+        "形态篇",
+        "收敛与扩张"
+      ]
+    },
+    {
+      "file": "17-wire.md",
+      "title": "铁丝网",
+      "description": "几根反转信号挤在一起，为什么反而难判断？",
+      "module": "形态篇 · 突破与整理",
+      "order": 17,
+      "duration": "原片 10:46",
+      "tags": [
+        "形态篇",
+        "窄幅重叠"
+      ]
+    },
+    {
+      "file": "18-cycle.md",
+      "title": "尖峰和通道",
+      "description": "一轮上涨从哪里开始放慢？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 18,
+      "duration": "原片 19:08",
+      "tags": [
+        "形态篇",
+        "市场周期"
+      ]
+    },
+    {
+      "file": "19-flags.md",
+      "title": "牛旗和熊旗（上）",
+      "description": "一段向下的小走势，什么时候仍属于多头背景？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 19,
+      "duration": "原片 17:22",
+      "tags": [
+        "形态篇",
+        "两次尝试"
+      ]
+    },
+    {
+      "file": "20-flag-failure.md",
+      "title": "牛旗和熊旗（下）",
+      "description": "什么时候不能再把下跌解释为普通牛旗？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 20,
+      "duration": "原片 15:47",
+      "tags": [
+        "形态篇",
+        "回调变质"
+      ]
+    },
+    {
+      "file": "21-channel.md",
+      "title": "通道（上）",
+      "description": "哪一条线跟着低点走，哪一条线看上冲？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 21,
+      "duration": "原片 16:14",
+      "tags": [
+        "形态篇",
+        "趋势线与通道线"
+      ]
+    },
+    {
+      "file": "22-tight.md",
+      "title": "窄通道（上）",
+      "description": "连续阴线里，反弹有没有给多头留下空间？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 22,
+      "duration": "原片 15:40",
+      "tags": [
+        "形态篇",
+        "逆势空间"
+      ]
+    },
+    {
+      "file": "23-small-pullback.md",
+      "title": "窄通道（中）",
+      "description": "怎样区分小回调趋势和看似横盘的整理？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 23,
+      "duration": "原片 17:25",
+      "tags": [
+        "形态篇",
+        "小回调趋势"
+      ]
+    },
+    {
+      "file": "24-tight-risk.md",
+      "title": "窄通道（下）",
+      "description": "一次看似便宜的逆势尝试，风险如何变化？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 24,
+      "duration": "原片 13:53",
+      "tags": [
+        "形态篇",
+        "持仓与逆势风险"
+      ]
+    },
+    {
+      "file": "25-channel-end.md",
+      "title": "通道（中）",
+      "description": "价格横着走穿趋势线，是否等于反转？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 25,
+      "duration": "原片 17:57",
+      "tags": [
+        "形态篇",
+        "破线后的去向"
+      ]
+    },
+    {
+      "file": "26-wide.md",
+      "title": "通道（下）",
+      "description": "高点仍在抬高，为什么回落也能走出波段？",
+      "module": "形态篇 · 旗形与通道",
+      "order": 26,
+      "duration": "原片 17:58",
+      "tags": [
+        "形态篇",
+        "宽通道与区间"
+      ]
+    },
+    {
+      "file": "27-reversal.md",
+      "title": "什么是反转",
+      "description": "上涨停止之后，只能转为下跌吗？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 27,
+      "duration": "原片 22:59",
+      "tags": [
+        "形态篇",
+        "方向与惯性"
+      ]
+    },
+    {
+      "file": "28-wedge.md",
+      "title": "楔形（上）",
+      "description": "连续三根阴线能算三推吗？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 28,
+      "duration": "原片 16:39",
+      "tags": [
+        "形态篇",
+        "三次推动"
+      ]
+    },
+    {
+      "file": "29-wedge-variants.md",
+      "title": "楔形（下）",
+      "description": "第三次试探一定要创出新低吗？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 29,
+      "duration": "原片 16:52",
+      "tags": [
+        "形态篇",
+        "变体与失败"
+      ]
+    },
+    {
+      "file": "30-final-flag.md",
+      "title": "最终旗形",
+      "description": "最后一次整理，在当时就能被认出来吗？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 30,
+      "duration": "原片 22:37",
+      "tags": [
+        "形态篇",
+        "趋势晚期的停顿"
+      ]
+    },
+    {
+      "file": "31-mtr.md",
+      "title": "主要趋势反转",
+      "description": "主要趋势反转的准备过程，和确认发生在同一根吗？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 31,
+      "duration": "原片 24:46",
+      "tags": [
+        "形态篇",
+        "破线、测试与反向突破"
+      ]
+    },
+    {
+      "file": "32-double.md",
+      "title": "双顶和双底",
+      "description": "两个低点一样高，就一定是双底吗？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 32,
+      "duration": "原片 13:55",
+      "tags": [
+        "形态篇",
+        "两次测试与颈线"
+      ]
+    },
+    {
+      "file": "33-shoulders.md",
+      "title": "头肩顶和头肩底",
+      "description": "三个峰按高低排好，就能宣布头肩顶成立吗？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 33,
+      "duration": "原片 14:27",
+      "tags": [
+        "形态篇",
+        "肩部与颈线"
+      ]
+    },
+    {
+      "file": "34-reversal-risk.md",
+      "title": "反转怎么做",
+      "description": "早一点判断和晚一点确认，代价分别是什么？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 34,
+      "duration": "原片 26:51",
+      "tags": [
+        "形态篇",
+        "前提、退出与目标"
+      ]
+    },
+    {
+      "file": "35-climax.md",
+      "title": "高潮（上）",
+      "description": "连续上涨越来越快，下一步一定是见顶吗？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 35,
+      "duration": "原片 19:21",
+      "tags": [
+        "形态篇",
+        "加速与衰竭"
+      ]
+    },
+    {
+      "file": "36-climax-risk.md",
+      "title": "高潮（中）",
+      "description": "同样看到急涨，持有多单的人和场外的人在想什么？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 36,
+      "duration": "原片 15:23",
+      "tags": [
+        "形态篇",
+        "持仓者与场外者"
+      ]
+    },
+    {
+      "file": "37-exhaustion.md",
+      "title": "高潮（下）",
+      "description": "同一轮涨势里，哪一块空当先被填回？",
+      "module": "形态篇 · 反转与高潮",
+      "order": 37,
+      "duration": "原片 22:00",
+      "tags": [
+        "形态篇",
+        "衰竭缺口与测量缺口"
+      ]
+    },
+    {
+      "file": "38-temperament.md",
+      "title": "交易员的性格",
+      "description": "看到图的右端时，你是在读走势，还是已经急着证明自己？",
+      "module": "番外篇",
+      "order": 38,
+      "duration": "原片 24:23",
+      "tags": [
+        "番外篇",
+        "困惑、失望与紧迫感"
+      ]
     }
   ]
 }

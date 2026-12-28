@@ -1,9 +1,21 @@
 {
   "title": "价格行为学",
-  "description": "沿着泸州老窖的 85 个交易日，从一根 K 线读到趋势反转。点选日线，检验每一次判断。",
+  "description": "从单根 K 线到突破、通道和反转，用同一组日线练习判断。附原系列 38 集视频索引。",
   "badge": "实图讲解",
   "status": "available",
-  "tags": ["K 线", "趋势", "行情复盘"],
+  "tags": [
+    "K 线",
+    "趋势",
+    "行情复盘"
+  ],
   "accent": "coral",
-  "order": 4
+  "order": 4,
+  "groupLessons": true,
+  "videoIndex": "video-parts.md",
+  "sources": [
+    {
+      "label": "沈见微的K线手记 · 价格行为学",
+      "url": "https://space.bilibili.com/3747576658528496/lists/9543936?type=season"
+    }
+  ]
 }

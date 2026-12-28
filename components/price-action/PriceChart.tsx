@@ -4,18 +4,26 @@ import { useState } from "react";
 import data from "./daily.json";
 import css from "./chart.module.css";
 
-const bars = data.map(([date, o, h, l, c]) => ({
-  date: String(date), open: +o, high: +h, low: +l, close: +c,
-}));
+// Seed once for the full series so zooming does not reset the average.
+let average = Number(data[0][4]);
+const bars = data.map(([date, o, h, l, c]) => {
+  average += (Number(c) - average) * 2 / 21;
+  return {
+    ema: average,
+    date: String(date), open: +o, high: +h, low: +l, close: +c,
+  };
+});
 
 export function PriceChart({ spec }: { spec: string }) {
   const [start, end, focus, level] = spec.split(" ");
+  const [ema, setEma] = useState(false);
   const [full, setFull] = useState(false);
   const [day, setDay] = useState(focus);
   const rows = full ? bars : bars.filter(b => b.date >= start && b.date <= end);
   const index = rows.findIndex(b => b.date === day);
   const bar = rows[index];
   const prices = rows.flatMap(b => [b.low, b.high]);
+  if (ema) prices.push(...rows.map(b => b.ema));
   if (level) prices.push(Number(level));
   const low = Math.min(...prices);
   const high = Math.max(...prices);
@@ -69,6 +77,8 @@ export function PriceChart({ spec }: { spec: string }) {
             height={Math.max(0.7,Math.abs(y(b.open)-y(b.close)))} fill={up?"var(--surface)":color}/>
         </g>
       })}
+      {ema && <polyline points={rows.map((b,i) => x(i)+","+y(b.ema)).join(" ")}
+        stroke="var(--yellow)" strokeWidth="2.6" fill="none" />}
       {level && <line x1="20" x2="670" y1={y(+level)} y2={y(+level)} stroke="var(--ink)" strokeDasharray="6 5" strokeWidth="1.6"/>}
       {Array.from({length:labelCount},(_,j)=>{
         const i = Math.round(j*(rows.length-1)/(labelCount-1));
@@ -76,6 +86,7 @@ export function PriceChart({ spec }: { spec: string }) {
       })}
     </svg>
     <div className={css.row}>
+      <button aria-pressed={ema} onClick={()=>setEma(!ema)}>{ema ? "隐藏 EMA 20" : "显示 EMA 20"}</button>
       <button disabled={!index} onClick={()=>move(-1)}>上一根</button>
       <button disabled={index===rows.length-1} onClick={()=>move(1)}>下一根</button>
     </div>
